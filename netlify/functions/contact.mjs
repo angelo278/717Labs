@@ -53,7 +53,6 @@ export default async (req) => {
     await send({
       to: [email], reply_to: INFO, subject: "We've received your message",
       html: wrap(`<p>Hi ${esc(name.split(/\s+/)[0])},</p><p>Thank you for getting in touch. We've received your message and will reply by email, usually within one working day.</p>
-<p>In the meantime, you can <a href="https://717labs.co.uk/#report" style="color:#2F6FEB">get your free AI visibility report</a>, which shows how ChatGPT, Gemini and Google's AI describe your business.</p>
 <p>Kind regards,<br><strong>717Labs</strong><br><a href="https://717labs.co.uk" style="color:#2F6FEB">717labs.co.uk</a></p>`),
     });
   } catch (e) { console.error("confirmation failed", e); }  // the message itself reached us, so still report success
