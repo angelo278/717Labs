@@ -1039,3 +1039,12 @@ html{scroll-behavior:smooth}
 @media (max-width:560px){.hero-cta{flex-direction:column;align-items:stretch;border-radius:22px;padding:18px 16px 16px;text-align:center}
   .hero-cta .hero-btn{justify-content:center}}
 .hero-cta .hero-btn{white-space:nowrap;flex-shrink:0}
+/* hero: tighter spacing and equal-height boxes */
+.hero{align-items:stretch!important}
+.hero .dial-card{align-self:stretch!important}
+.hero-copy{justify-content:center}
+.hero .hero-copy h1{margin-bottom:0}
+.hero .lead{margin-bottom:0}
+.hero-cta{margin:4px 0 0!important}
+.hero .trust{margin-top:0}
+.hero-cta{margin:2px 0 0!important}.hero .trust{margin-top:16px!important}
