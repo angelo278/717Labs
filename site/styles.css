@@ -1015,3 +1015,9 @@ footer>.wrap:last-child{padding-top:12px!important;padding-bottom:16px!important
 .sched-times{grid-template-columns:repeat(5,minmax(0,1fr))}
 .sched-times .chip-btn{padding-left:4px;padding-right:4px}
 @media (max-width:560px){.sched-times{grid-template-columns:repeat(6,minmax(0,1fr))}.sched-times .chip-btn{grid-column:span 2}.sched-times .chip-btn:nth-child(4){grid-column:2 / span 2}}
+.contact-form textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px;padding:12px 14px;resize:vertical;min-height:130px;background:#fff;color:var(--text)}
+.contact-form textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:transparent}
+.contact-status{font-size:14px;min-height:20px;margin:4px 0 10px;color:var(--muted)}
+.contact-status.ok{color:#15803D;font-weight:600}.contact-status.warn{color:#B45309;font-weight:600}
+.sched-form.contact-form{display:grid!important;grid-template-columns:1fr!important;gap:14px}
+.contact-form .contact-status{margin:0;min-height:0}.contact-form .btn{justify-self:start}

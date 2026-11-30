@@ -77,7 +77,7 @@
     <a href="#services">What we do</a>
     <a href="#who">Who we help</a>
     <a href="/faq.html">FAQ</a>
-    <a href="#chat">Book a consultation</a>
+    <a href="#chat">Contact us</a>
     <a class="btn btn-primary" href="#report">Free AI report</a>
   </nav>
 </header>
@@ -94,7 +94,7 @@
         <input id="hero-site" type="text" inputmode="url" autocomplete="url" placeholder="Enter your website">
         <button class="btn btn-primary" type="submit">Get my free report</button>
       </form>
-      <a class="urlbox-alt" href="#chat">or book a consultation &rarr;</a>
+      <a class="urlbox-alt" href="#chat">or send us a message &rarr;</a>
       <ul class="trust">
         <li>Free report in minutes</li>
         <li>Plain-English monthly reporting</li>
@@ -252,42 +252,29 @@
     </div>
   </section>
 
-  <!-- BOOK A CONSULTATION -->
+  <!-- CONTACT -->
   <section id="chat" class="wrap section" aria-labelledby="chat-title">
     <div class="sched">
       <div class="sched-copy">
-        <div class="mono">Free consultation</div>
-        <h2 id="chat-title">Book a consultation</h2>
-        <p class="lede">Pick a time that suits you and youPick a time that suits you and we&rsquo;ll confirm by email.rsquo;ll get an instant confirmation by email.</p>
+        <div class="mono">Get in touch</div>
+        <h2 id="chat-title">Send us a message</h2>
+        <p class="lede">Ask us anything about AI visibility or our plans. Your message comes straight to us, and we reply by email, usually within one working day.</p>
         <ul class="sched-facts">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>20 minutes</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>Video or phone call</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Free, with no obligation</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>Replies by email</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Usually within one working day</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>No obligation</li>
         </ul>
       </div>
-      <form class="sched-form" name="consultation" method="POST" action="/chat-thanks.html" data-netlify="true" netlify-honeypot="company-url">
-        <input type="hidden" name="form-name" value="consultation">
-        <input type="hidden" name="slot" value="">
-        <input type="hidden" name="slot_utc" value="">
-        <input type="hidden" name="tz" value="">
-        <p class="hp" hidden><label>Leave this empty <input name="company-url"></label></p>
-        <div class="sched-pick">
-        <div class="sched-step">1. Choose a day</div>
-        <div class="sched-days" role="radiogroup" aria-label="Day"></div>
-        <div class="sched-step">2. Choose a time <span>(UK time)</span></div>
-        <div class="sched-times" role="radiogroup" aria-label="Time"></div>
-        <noscript><label><span>Preferred day and time</span><input name="slot-text"></label></noscript>
-        </div>
-        <div class="sched-details">
-        <div class="sched-step">3. Your details</div>
+      <form class="sched-form contact-form" name="contact" method="POST" action="/api/contact" novalidate>
+        <p class="hp" hidden><label>Leave this empty <input name="company-url" tabindex="-1" autocomplete="off"></label></p>
         <div class="chat-row">
-          <label><span>Your name</span><input name="name" autocomplete="name" required></label>
-          <label><span>Email address</span><input type="email" name="email" autocomplete="email" required></label>
+          <label><span>Your name</span><input name="name" autocomplete="name" required maxlength="120"></label>
+          <label><span>Email address</span><input type="email" name="email" autocomplete="email" required maxlength="200"></label>
         </div>
-        <label><span>Business website <em>(optional)</em></span><input name="website" autocomplete="url"></label>
-        <div class="sched-sum" aria-live="polite">Choose a day and time above.</div>
-        <button class="btn btn-primary" type="submit">Book this time</button>
-        </div>
+        <label><span>Business website <em>(optional)</em></span><input name="website" autocomplete="url" maxlength="300"></label>
+        <label><span>Your message</span><textarea name="message" rows="5" required maxlength="3000" placeholder="What would you like to know?"></textarea></label>
+        <div class="contact-status" role="status" aria-live="polite"></div>
+        <button class="btn btn-primary" type="submit">Send message</button>
       </form>
     </div>
   </section>
@@ -344,7 +331,7 @@
     </div>
     <div>
       <h3>Get started</h3>
-      <ul><li><a href="#report">Free AI visibility report</a></li><li><a href="#chat">Book a consultation</a></li><li><a href="mailto:info@717labs.co.uk">Contact us</a></li></ul>
+      <ul><li><a href="#report">Free AI visibility report</a></li><li><a href="#chat">Send us a message</a></li></ul>
     </div>
     <div>
       <h3>Contact</h3>
@@ -368,34 +355,26 @@ var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isInter
 els.forEach(function(e){io.observe(e);});})();
 </script>
 <script>
-(function(){var f=document.querySelector('.sched-form');if(!f)return;
-var days=f.querySelector('.sched-days'),times=f.querySelector('.sched-times'),slot=f.querySelector('[name=slot]'),slotU=f.querySelector('[name=slot_utc]'),tzIn=f.querySelector('[name=tz]'),taken={},sum=f.querySelector('.sched-sum');
-var T=['10:00','11:30','14:00','15:30','17:00'],sel={d:null,t:null},out=[],d=new Date();d.setHours(12,0,0,0);
-var myTZ;try{myTZ=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){myTZ=null}
-while(out.length<8){d.setDate(d.getDate()+1);var w=d.getDay();if(w>0&&w<6)out.push(new Date(d));}
-function fmt(x,o){return x.toLocaleDateString('en-GB',o)}
-function ukOffsetMin(utcMs){try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hour12:false,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date(utcMs)),g={};p.forEach(function(x){g[x.type]=x.value});
- var asUTC=Date.UTC(+g.year,+g.month-1,+g.day,+g.hour%24,+g.minute);return (asUTC-utcMs)/60000}catch(e){return 0}}
-function ukToUTC(day,hm){var h=+hm.slice(0,2),m=+hm.slice(3),guess=Date.UTC(day.getFullYear(),day.getMonth(),day.getDate(),h,m);return guess-ukOffsetMin(guess)*60000}
-function localLabel(ms){try{return new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(ms))}catch(e){return null}}
-function differs(ms){if(!myTZ||myTZ==='Europe/London')return false;return localLabel(ms)!==new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(ms))}
-function dayDiff(ms,day){var ld=new Date(ms);return ld.getDate()!==day.getDate()}
-function upd(){if(sel.d&&sel.t){var ms=ukToUTC(sel.d,sel.t),s=fmt(sel.d,{weekday:'long',day:'numeric',month:'long'})+' at '+sel.t+' UK time';
- if(differs(ms)){s+=' ('+localLabel(ms)+' your time'+(dayDiff(ms,sel.d)?', '+new Date(ms).toLocaleDateString('en-GB',{weekday:'short'}):'')+')'}
- slot.value=s+(myTZ?' [visitor time zone: '+myTZ+']':'');slotU.value=new Date(ms).toISOString();tzIn.value=myTZ||'';sum.textContent='You have chosen: '+s+'.';sum.classList.add('on');sum.classList.remove('warn')}
- else{slot.value='';slotU.value='';sum.textContent='Choose a day and time above.';sum.classList.remove('on')}refreshTimes()}
-function chip(parent,label,sub,on,note){var b=document.createElement('button');b.type='button';b.className='chip-btn';b.setAttribute('role','radio');b.setAttribute('aria-checked','false');b.innerHTML=(sub?'<small>'+sub+'</small>':'')+'<b>'+label+'</b>'+(note?'<em class="chip-note"></em>':'');
- b.onclick=function(){parent.querySelectorAll('.chip-btn').forEach(function(x){x.classList.remove('sel');x.setAttribute('aria-checked','false')});b.classList.add('sel');b.setAttribute('aria-checked','true');on();upd()};parent.appendChild(b);return b}
-out.forEach(function(x){chip(days,fmt(x,{day:'numeric',month:'short'}),fmt(x,{weekday:'short'}),function(){sel.d=x})});
-var tchips=T.map(function(t){return chip(times,t,'',function(){sel.t=t},true)});
-function refreshTimes(){var day=sel.d||out[0];tchips.forEach(function(b,i){var ms=ukToUTC(day,T[i]),n=b.querySelector('.chip-note'),bk=!!taken[new Date(ms).toISOString()];
- b.disabled=bk;b.classList.toggle('taken',bk);if(bk&&b.classList.contains('sel')){b.classList.remove('sel');b.setAttribute('aria-checked','false');sel.t=null;setTimeout(upd,0)}
- n.textContent=bk?'Booked':(differs(ms)?localLabel(ms)+' yours':'')})}
-fetch('/api/slots').then(function(r){return r.ok?r.json():{taken:[]}}).then(function(j){(j.taken||[]).forEach(function(k){taken[k]=1});refreshTimes()}).catch(function(){});
-refreshTimes();
-var stepLbl=f.querySelector('.sched-step span');if(stepLbl&&myTZ&&myTZ!=='Europe/London')stepLbl.textContent='(UK time, with your local time underneath)';
-f.addEventListener('submit',function(e){if(!slot.value){e.preventDefault();sum.textContent='Please choose a day and a time first.';sum.classList.add('warn');days.scrollIntoView({block:'center',behavior:'smooth'})}});
-})();
+(function(){var f=document.querySelector('form[name="free-report"]');if(!f||!window.fetch)return;var sent=false;
+var st=document.createElement('div');st.className='contact-status';st.setAttribute('role','status');var b=f.querySelector('button[type=submit],button:not([type])');if(b)b.parentNode.insertBefore(st,b);
+f.addEventListener('submit',function(e){if(sent)return;if(!f.checkValidity())return;e.preventDefault();
+ var d={};new FormData(f).forEach(function(v,k){d[k]=String(v).trim()});if(b)b.disabled=true;st.className='contact-status';st.textContent='Sending your request\u2026';
+ fetch('/api/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){
+  if(r.ok){location.href='/thanks.html';return}
+  return r.json().catch(function(){return{}}).then(function(j){if(r.status===400){st.className='contact-status warn';st.textContent=j.error||'Please check your details.';if(b)b.disabled=false}else{sent=true;f.submit()}})})
+ .catch(function(){sent=true;f.submit()})});})();
+</script>
+<script>
+(function(){var f=document.querySelector('.contact-form');if(!f)return;var st=f.querySelector('.contact-status'),btn=f.querySelector('button');
+function say(t,cls){st.textContent=t;st.className='contact-status '+(cls||'')}
+f.addEventListener('submit',function(e){e.preventDefault();
+ var d={};new FormData(f).forEach(function(v,k){d[k]=String(v).trim()});
+ if(!d.name||!/^\S+@\S+\.\S+$/.test(d.email)||!d.message){say('Please add your name, a valid email address and a message.','warn');return}
+ btn.disabled=true;say('Sending\u2026');
+ fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){return{ok:r.ok,j:j}})})
+ .then(function(x){if(x.ok){f.reset();say('Thank you, your message has been sent. We\u2019ll reply by email, usually within one working day.','ok')}
+  else{say((x.j&&x.j.error)||'Sorry, something went wrong. Please email info@717labs.co.uk instead.','warn')}btn.disabled=false})
+ .catch(function(){say('Sorry, something went wrong. Please email info@717labs.co.uk instead.','warn');btn.disabled=false})});})();
 </script>
 <script>
 (function(){var f=document.querySelector('.flow');if(!f)return;if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){f.classList.add('go');return}
