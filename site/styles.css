@@ -1066,3 +1066,7 @@ html{scroll-behavior:smooth}
 .hero2 .hero2-form{flex:0 0 auto;flex-direction:row;align-items:center}
 .hero2-sub,.hero2-note{text-align:center}
 @media (max-width:600px){.hero2 .hero2-form{flex-direction:column;align-items:stretch}}
+
+.hero2 h1{white-space:nowrap!important;font-size:clamp(20px,6.4vw,76px)!important}
+.hero2 h1 .hl-blue{display:inline}
+.hero.hero2,.hero2{max-width:1200px}
