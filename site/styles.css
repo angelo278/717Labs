@@ -1048,3 +1048,21 @@ html{scroll-behavior:smooth}
 .hero-cta{margin:4px 0 0!important}
 .hero .trust{margin-top:0}
 .hero-cta{margin:2px 0 0!important}.hero .trust{margin-top:16px!important}
+
+/* Hero v2 (Dec 2026): centred, with website box */
+.hero2{display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px;padding:72px 0 56px;max-width:980px;margin:0 auto}
+.hero2 h1{font-size:clamp(42px,6.2vw,80px)!important;line-height:1.02!important;letter-spacing:-.04em!important;white-space:normal!important;margin:0}
+.hero2 h1 .hl-blue{display:block}
+.hero2-pill{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:8px 16px;border-radius:999px;border:1px solid #C9D7F5;color:var(--blue,#2F6FEB);background:#EEF3FE}
+.hero2-sub{margin:0;font-size:clamp(17px,1.5vw,21px);line-height:1.55;color:#5E6C84;max-width:640px}
+.hero2-form{display:flex;gap:8px;width:100%;max-width:540px;background:#fff;border:1px solid #DCE3EE;border-radius:999px;padding:6px 6px 6px 22px;box-shadow:0 10px 30px -14px rgba(23,43,77,.25);margin-top:6px}
+.hero2-form:focus-within{border-color:#2F6FEB;box-shadow:0 0 0 4px rgba(47,111,235,.15)}
+.hero2-form input{flex:1;min-width:0;border:0!important;outline:0;background:transparent!important;font-size:16px;color:#172B4D;padding:0!important;box-shadow:none!important}
+.hero2-form .btn{white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+.hero2-form .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hero2-note{margin:0;font-size:14px;color:#7A8AA3}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:600px){.hero2{padding:40px 0 36px;gap:20px}.hero2-form{flex-direction:column;border-radius:22px;padding:8px}.hero2-form input{padding:12px 10px!important;text-align:center}.hero2-form .btn{justify-content:center}}
+.hero2 .hero2-form{flex:0 0 auto;flex-direction:row;align-items:center}
+.hero2-sub,.hero2-note{text-align:center}
+@media (max-width:600px){.hero2 .hero2-form{flex-direction:column;align-items:stretch}}
