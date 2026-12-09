@@ -1095,3 +1095,5 @@ html{scroll-behavior:smooth}
   #chat-title{margin-bottom:10px}
   .sched{padding:22px!important}
 }
+
+@media (max-width:600px){.hide-mobile{display:none!important}}
